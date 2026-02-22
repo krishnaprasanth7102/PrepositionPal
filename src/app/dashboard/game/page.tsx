@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Mascot } from '@/components/Mascot';
 import { toast } from '@/hooks/use-toast';
 import { Sparkles, RefreshCcw } from 'lucide-react';
@@ -16,16 +16,23 @@ const zones = [
 ];
 
 export default function GamePage() {
-  const [currentChallenge, setCurrentChallenge] = useState(zones[Math.floor(Math.random() * zones.length)]);
+  const [currentChallenge, setCurrentChallenge] = useState(zones[0]);
   const [placedZoneId, setPlacedZoneId] = useState<string | null>(null);
   const [wrongZoneId, setWrongZoneId] = useState<string | null>(null);
   const [score, setScore] = useState(0);
+  const [hasMounted, setHasMounted] = useState(false);
+
+  useEffect(() => {
+    setHasMounted(true);
+    const randomIdx = Math.floor(Math.random() * zones.length);
+    setCurrentChallenge(zones[randomIdx]);
+  }, []);
 
   const handleZoneClick = (zoneId: string) => {
     if (zoneId === currentChallenge.id) {
       setPlacedZoneId(zoneId);
       setWrongZoneId(null);
-      setScore(score + 1);
+      setScore(prev => prev + 1);
       toast({ 
         title: "Perfect!", 
         description: `You placed the mascot ${currentChallenge.id}!`, 
@@ -49,6 +56,8 @@ export default function GamePage() {
       setTimeout(() => setWrongZoneId(null), 500);
     }
   };
+
+  if (!hasMounted) return null;
 
   return (
     <div className="flex flex-col items-center justify-center space-y-8 md:space-y-12 animate-in fade-in duration-700 py-4 md:py-10">
