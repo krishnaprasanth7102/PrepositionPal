@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "mascot",
-      "description": "Cute friendly animal mascot",
-      "imageUrl": "https://images.unsplash.com/photo-1583987303344-1f553edc7f11?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjdXRlJTIwbWFzY290fGVufDB8fHx8MTc3MTc3NTYyNXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "cute mascot"
+      "description": "Cute yellow monster mascot inspired by Pikachu",
+      "imageUrl": "https://images.unsplash.com/photo-1613771404721-1f92d799e49f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwaWthY2h1JTIwdG95fGVufDB8fHx8MTc3MTc3OTA5MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cute monster"
     },
     {
       "id": "nature-bg",
