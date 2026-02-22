@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useState } from 'react';
@@ -11,7 +10,7 @@ import { Progress } from '@/components/ui/progress';
 import { Mascot } from '@/components/Mascot';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
-import { Loader2, CheckCircle2, XCircle, BookOpen, GraduationCap } from 'lucide-react';
+import { Loader2, CheckCircle2, XCircle, Sword, Trophy } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 
 export default function QuizPage() {
@@ -32,7 +31,7 @@ export default function QuizPage() {
       setCurrentQuestionIndex(0);
       setUserAnswers([]);
     } catch (error) {
-      toast({ title: "Service Unavailable", description: "Unable to load the quiz. Please try again later.", variant: "destructive" });
+      toast({ title: "Quest Failed", description: "The server is busy. Try again soon!", variant: "destructive" });
     } finally {
       setLoading(false);
     }
@@ -68,7 +67,7 @@ export default function QuizPage() {
       const score = (userAnswers.filter((ans, i) => ans === quiz[i].correctAnswer).length / quiz.length) * 100;
       
       const messageResult = await generateMotivationalMessage({
-        studentName: 'Student',
+        studentName: 'Hero',
         quizScore: score,
         quizTotalQuestions: quiz.length,
         quizTopic: 'Prepositions'
@@ -78,7 +77,7 @@ export default function QuizPage() {
       setMotivationalMessage(messageResult.message);
       setCurrentStep('results');
     } catch (error) {
-      toast({ title: "Analysis Error", description: "Could not generate feedback at this time.", variant: "destructive" });
+      toast({ title: "Quest Error", description: "Couldn't analyze results. Try again later!", variant: "destructive" });
     } finally {
       setLoading(false);
     }
@@ -86,24 +85,24 @@ export default function QuizPage() {
 
   if (currentStep === 'start') {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh] text-center space-y-8 animate-fade-in max-w-xl mx-auto">
-        <Mascot size={150} />
-        <div className="space-y-2">
-          <h1 className="text-3xl font-bold">Quiz Center</h1>
-          <p className="text-muted-foreground text-lg">
-            Complete a series of 5 preposition questions tailored to your current level.
+      <div className="flex flex-col items-center justify-center min-h-[60vh] text-center space-y-10 animate-in fade-in duration-500 max-w-xl mx-auto">
+        <Mascot size={180} className="animate-float" />
+        <div className="space-y-4">
+          <h1 className="text-5xl font-black text-foreground">The Preposition Quest</h1>
+          <p className="text-muted-foreground text-xl font-medium">
+            5 Challenges await you. Are you ready to level up your grammar skills?
           </p>
         </div>
-        <RippleButton size="lg" onClick={startQuiz} disabled={loading} className="w-full h-14 font-semibold text-lg">
+        <RippleButton size="lg" onClick={startQuiz} disabled={loading} className="w-full h-16 font-black text-xl rounded-2xl shadow-xl shadow-primary/20">
           {loading ? (
             <>
-              <Loader2 className="animate-spin mr-2" />
-              Generating Quiz...
+              <Loader2 className="animate-spin mr-3 w-6 h-6" />
+              Opening Portal...
             </>
           ) : (
             <>
-              <BookOpen className="mr-2 h-5 w-5" />
-              Start Quiz
+              <Sword className="mr-3 h-6 w-6" />
+              Begin Quest
             </>
           )}
         </RippleButton>
@@ -116,47 +115,47 @@ export default function QuizPage() {
     const progress = ((currentQuestionIndex + 1) / quiz.length) * 100;
 
     return (
-      <div className="max-w-2xl mx-auto space-y-8 animate-fade-in">
-        <div className="space-y-4">
+      <div className="max-w-2xl mx-auto space-y-10 animate-in fade-in duration-500">
+        <div className="space-y-6">
           <div className="flex justify-between items-end">
              <div className="space-y-1">
-               <p className="text-sm font-semibold text-primary uppercase">Quiz in Progress</p>
-               <h3 className="text-xl font-bold">Question {currentQuestionIndex + 1} of {quiz.length}</h3>
+               <p className="text-sm font-black text-primary uppercase tracking-widest">Ongoing Quest</p>
+               <h3 className="text-2xl font-black">Stage {currentQuestionIndex + 1} of {quiz.length}</h3>
              </div>
           </div>
-          <Progress value={progress} className="h-2" />
+          <Progress value={progress} className="h-4 bg-primary/10" />
         </div>
 
-        <Card>
-          <CardHeader className="bg-secondary/50 border-b p-8">
-            <CardTitle className="text-xl text-center leading-relaxed font-semibold">{q.question}</CardTitle>
+        <Card className="game-card border-none overflow-hidden">
+          <CardHeader className="bg-primary/5 border-b p-10">
+            <CardTitle className="text-2xl text-center leading-relaxed font-black text-foreground">{q.question}</CardTitle>
           </CardHeader>
-          <CardContent className="p-8">
+          <CardContent className="p-10">
             <RadioGroup onValueChange={handleAnswer} value={userAnswers[currentQuestionIndex]}>
-              <div className="grid grid-cols-1 gap-4">
+              <div className="grid grid-cols-1 gap-5">
                 {q.options.map((option, idx) => (
                   <Label
                     key={idx}
-                    className={`flex items-center gap-4 p-4 rounded-lg border-2 transition-all cursor-pointer ${
+                    className={`flex items-center gap-4 p-5 rounded-2xl border-2 transition-all cursor-pointer ${
                       userAnswers[currentQuestionIndex] === option 
-                        ? 'bg-primary/5 border-primary' 
-                        : 'bg-white border-transparent hover:border-muted hover:bg-muted/50'
+                        ? 'bg-primary/5 border-primary shadow-sm scale-[1.02]' 
+                        : 'bg-white border-primary/5 hover:border-primary/20 hover:bg-muted/30'
                     }`}
                   >
-                    <RadioGroupItem value={option} />
-                    <span className="text-lg font-medium">{option}</span>
+                    <RadioGroupItem value={option} className="w-6 h-6" />
+                    <span className="text-xl font-bold">{option}</span>
                   </Label>
                 ))}
               </div>
             </RadioGroup>
           </CardContent>
-          <CardFooter className="p-8 pt-0">
+          <CardFooter className="p-10 pt-0">
             <RippleButton 
-              className="w-full h-12 text-lg font-semibold" 
+              className="w-full h-16 text-xl font-black rounded-2xl" 
               disabled={!userAnswers[currentQuestionIndex]} 
               onClick={nextQuestion}
             >
-              {currentQuestionIndex === quiz.length - 1 ? 'Submit Answers' : 'Next Question'}
+              {currentQuestionIndex === quiz.length - 1 ? 'Finish Quest' : 'Next Stage'}
             </RippleButton>
           </CardFooter>
         </Card>
@@ -168,41 +167,44 @@ export default function QuizPage() {
     const correctCount = feedback.individualFeedback.filter(f => f.isCorrect).length;
 
     return (
-      <div className="max-w-3xl mx-auto space-y-8 animate-fade-in pb-10">
-        <Card className="text-center p-10 bg-primary/5 border-primary/20">
-          <div className="space-y-4">
-            <GraduationCap className="w-12 h-12 text-primary mx-auto" />
-            <h1 className="text-3xl font-bold">Quiz Results</h1>
-            <p className="text-5xl font-bold text-primary">{correctCount} / {quiz?.length}</p>
-            <p className="text-muted-foreground italic">"{motivationalMessage}"</p>
+      <div className="max-w-3xl mx-auto space-y-10 animate-in fade-in duration-500 pb-20">
+        <Card className="text-center p-12 bg-white game-card border-none">
+          <div className="space-y-6">
+            <Trophy className="w-16 h-16 text-accent mx-auto" />
+            <h1 className="text-4xl font-black">Quest Complete!</h1>
+            <div className="space-y-1">
+               <p className="text-6xl font-black text-primary">{correctCount} / {quiz?.length}</p>
+               <p className="text-sm font-black text-muted-foreground uppercase tracking-[0.3em]">Challenges Passed</p>
+            </div>
+            <p className="text-xl font-bold text-muted-foreground italic bg-muted/30 p-6 rounded-2xl">"{motivationalMessage}"</p>
           </div>
         </Card>
 
-        <div className="space-y-4">
-          <h3 className="text-xl font-bold border-b pb-2">Detailed Review</h3>
-          <div className="grid gap-4">
+        <div className="space-y-6">
+          <h3 className="text-2xl font-black border-b-4 border-primary/10 pb-4">Quest Log</h3>
+          <div className="grid gap-6">
             {feedback.individualFeedback.map((item, idx) => (
-              <Card key={idx} className={`border-l-4 ${item.isCorrect ? 'border-l-green-500' : 'border-l-red-500'}`}>
-                <CardContent className="p-6 space-y-4">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="space-y-2 flex-1">
-                      <p className="font-semibold text-lg">{item.question}</p>
-                      <div className="flex flex-wrap gap-4 text-sm">
-                        <p><span className="text-muted-foreground">Your answer:</span> <span className="font-bold">{item.userAnswer}</span></p>
+              <Card key={idx} className={`game-card border-none border-l-8 ${item.isCorrect ? 'border-l-green-500' : 'border-l-red-500'}`}>
+                <CardContent className="p-8 space-y-6">
+                  <div className="flex items-start justify-between gap-6">
+                    <div className="space-y-3 flex-1">
+                      <p className="font-black text-xl leading-relaxed">{item.question}</p>
+                      <div className="flex flex-wrap gap-6 text-sm">
+                        <p className="font-bold"><span className="text-muted-foreground uppercase tracking-wider text-[10px]">Your Answer:</span> <br/><span className="text-lg">{item.userAnswer}</span></p>
                         {!item.isCorrect && (
-                          <p><span className="text-muted-foreground">Correct answer:</span> <span className="font-bold text-green-600">{item.correctAnswer}</span></p>
+                          <p className="font-bold"><span className="text-muted-foreground uppercase tracking-wider text-[10px]">Correct Answer:</span> <br/><span className="text-lg text-green-600">{item.correctAnswer}</span></p>
                         )}
                       </div>
                     </div>
                     {item.isCorrect ? (
-                      <CheckCircle2 className="text-green-500 w-6 h-6" />
+                      <CheckCircle2 className="text-green-500 w-8 h-8 shrink-0" />
                     ) : (
-                      <XCircle className="text-red-500 w-6 h-6" />
+                      <XCircle className="text-red-500 w-8 h-8 shrink-0" />
                     )}
                   </div>
-                  <div className="p-4 bg-muted/30 rounded-lg text-sm">
-                    <p className="text-muted-foreground mb-1 font-bold uppercase text-[10px]">Explanation</p>
-                    <p>{item.explanation}</p>
+                  <div className="p-6 bg-primary/5 rounded-2xl border-2 border-primary/5">
+                    <p className="text-primary mb-2 font-black uppercase text-[10px] tracking-widest">Wise Guidance</p>
+                    <p className="font-bold text-muted-foreground leading-relaxed">{item.explanation}</p>
                   </div>
                 </CardContent>
               </Card>
@@ -210,12 +212,12 @@ export default function QuizPage() {
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row justify-center gap-4 pt-4">
-          <RippleButton variant="outline" onClick={() => setCurrentStep('start')} className="px-10 h-12">
-            Try Again
+        <div className="flex flex-col sm:flex-row justify-center gap-6 pt-6">
+          <RippleButton variant="outline" onClick={() => setCurrentStep('start')} className="px-12 h-16 text-lg font-black rounded-2xl border-2">
+            New Quest
           </RippleButton>
-          <RippleButton onClick={() => window.location.href = '/dashboard'} className="px-10 h-12">
-            Back to Dashboard
+          <RippleButton onClick={() => window.location.href = '/dashboard'} className="px-12 h-16 text-lg font-black rounded-2xl">
+            Back Home
           </RippleButton>
         </div>
       </div>
