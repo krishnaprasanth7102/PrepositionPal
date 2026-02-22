@@ -2,20 +2,20 @@
   "placeholderImages": [
     {
       "id": "mascot",
-      "description": "Cute yellow monster mascot inspired by Pikachu",
-      "imageUrl": "https://images.unsplash.com/photo-1613771404721-1f92d799e49f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwaWthY2h1JTIwdG95fGVufDB8fHx8MTc3MTc3OTA5MHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "cute monster"
+      "description": "A friendly, scholarly owl mascot for education",
+      "imageUrl": "https://images.unsplash.com/photo-1544391496-1ca7c97e452d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxvd2wlMjBzdHVmZGVkJTIwdG95fGVufDB8fHx8MTc3MTc4MTk5NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "scholarly owl"
     },
     {
       "id": "nature-bg",
-      "description": "Peaceful nature landscape for learning",
-      "imageUrl": "https://images.unsplash.com/photo-1610147323479-a7fb11ffd5dd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxuYXR1cmUlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3MTc3NTYyNHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "nature background"
+      "description": "Clean library or classroom background",
+      "imageUrl": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxsaWJyYXJ5fGVufDB8fHx8MTc3MTc4MTk5NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "library background"
     },
     {
       "id": "box-asset",
-      "description": "Wooden box for preposition game",
-      "imageUrl": "https://images.unsplash.com/photo-1752981560877-8f18ab9c2787?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3b29kZW4lMjBib3h8ZW58MHx8fHwxNzcxNzc1NjI1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Simple wooden box",
+      "imageUrl": "https://images.unsplash.com/photo-1591129841117-3adfd313e34f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b29kZW4lMjBib3h8ZW58MHx8fHwxNzcxNzgxOTk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wooden box"
     }
   ]
