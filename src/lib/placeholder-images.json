@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "mascot",
+      "description": "Cute friendly animal mascot",
+      "imageUrl": "https://images.unsplash.com/photo-1583987303344-1f553edc7f11?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjdXRlJTIwbWFzY290fGVufDB8fHx8MTc3MTc3NTYyNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cute mascot"
+    },
+    {
+      "id": "nature-bg",
+      "description": "Peaceful nature landscape for learning",
+      "imageUrl": "https://images.unsplash.com/photo-1610147323479-a7fb11ffd5dd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxuYXR1cmUlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3MTc3NTYyNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "nature background"
+    },
+    {
+      "id": "box-asset",
+      "description": "Wooden box for preposition game",
+      "imageUrl": "https://images.unsplash.com/photo-1752981560877-8f18ab9c2787?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3b29kZW4lMjBib3h8ZW58MHx8fHwxNzcxNzc1NjI1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wooden box"
+    }
+  ]
 }
