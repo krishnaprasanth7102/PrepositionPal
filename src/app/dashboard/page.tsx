@@ -21,7 +21,7 @@ const progressData = [
 const chartConfig: ChartConfig = {
   xp: {
     label: "XP Earned",
-    color: "hsl(var(--primary))",
+    color: "hsl(var(--secondary))",
   },
 };
 
@@ -31,8 +31,8 @@ export default function Dashboard() {
       {/* Header Section */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h1 className="text-4xl font-black text-foreground tracking-tight">Welcome Back, Explorer!</h1>
-          <p className="text-lg text-muted-foreground font-medium">You have a 4-day learning streak. The journey continues!</p>
+          <h1 className="text-4xl font-black text-foreground tracking-tight">Welcome, Explorer!</h1>
+          <p className="text-lg text-muted-foreground font-medium">Your cozy learning journey continues.</p>
         </div>
         <div className="flex items-center gap-4 bg-white p-4 rounded-3xl shadow-sm border-2 border-primary/10">
           <div className="w-12 h-12 bg-accent/20 rounded-2xl flex items-center justify-center">
@@ -47,21 +47,21 @@ export default function Dashboard() {
 
       {/* Stats Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <StatCard icon={<Star className="text-yellow-500" />} label="Stars Found" value="1,240" color="bg-yellow-50" />
-        <StatCard icon={<Target className="text-red-500" />} label="Quest Accuracy" value="94%" color="bg-red-50" />
-        <StatCard icon={<Zap className="text-blue-500" />} label="Energy" value="85/100" color="bg-blue-50" />
-        <StatCard icon={<MapIcon className="text-purple-500" />} label="Zones Cleared" value="12" color="bg-purple-50" />
+        <StatCard icon={<Star className="text-accent" />} label="Stars Found" value="1,240" color="bg-accent/10" />
+        <StatCard icon={<Target className="text-secondary" />} label="Quest Accuracy" value="94%" color="bg-secondary/10" />
+        <StatCard icon={<Zap className="text-orange-500" />} label="Energy" value="85/100" color="bg-orange-50" />
+        <StatCard icon={<MapIcon className="text-primary" />} label="Zones Cleared" value="12" color="bg-primary/10" />
       </div>
 
       {/* Main Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <Card className="lg:col-span-2 game-card border-none overflow-hidden rounded-[2.5rem]">
-          <CardHeader className="bg-primary/5 border-b border-primary/10 p-8">
+          <CardHeader className="bg-secondary/5 border-b border-secondary/10 p-8">
             <CardTitle className="flex items-center gap-2 text-2xl font-black">
-              <Zap className="w-6 h-6 text-primary" />
+              <Zap className="w-6 h-6 text-secondary" />
               Weekly XP Flow
             </CardTitle>
-            <CardDescription className="text-base font-medium">Your activity across the Preposition realm</CardDescription>
+            <CardDescription className="text-base font-medium">Your progress through the Preposition realm</CardDescription>
           </CardHeader>
           <CardContent className="p-8">
             <div className="h-[300px] w-full">
@@ -76,13 +76,13 @@ export default function Dashboard() {
                       tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12, fontWeight: 700 }}
                     />
                     <ChartTooltip 
-                      cursor={{ fill: 'hsl(var(--primary) / 0.05)' }}
+                      cursor={{ fill: 'hsl(var(--secondary) / 0.05)' }}
                       content={<ChartTooltipContent hideLabel />} 
                     />
                     <Bar 
                       dataKey="xp" 
-                      fill="hsl(var(--primary))" 
-                      radius={[8, 8, 0, 0]} 
+                      fill="hsl(var(--secondary))" 
+                      radius={[12, 12, 0, 0]} 
                       barSize={45}
                     />
                   </BarChart>
@@ -95,7 +95,7 @@ export default function Dashboard() {
         <Card className="game-card border-none rounded-[2.5rem] flex flex-col">
           <CardHeader className="p-8">
             <CardTitle className="text-2xl font-black">Honor Badges</CardTitle>
-            <CardDescription className="text-base font-medium">Unlock these by completing quests!</CardDescription>
+            <CardDescription className="text-base font-medium">Collect these by completing quests!</CardDescription>
           </CardHeader>
           <CardContent className="grid grid-cols-2 gap-4 flex-1">
             <AchievementBadge type="leaf" label="Beginner" unlocked />
@@ -104,7 +104,7 @@ export default function Dashboard() {
             <AchievementBadge type="leaf" label="Guardian" />
           </CardContent>
           <div className="p-8 pt-0">
-             <Link href="/dashboard/game" className="flex items-center justify-center gap-2 w-full p-4 bg-primary text-primary-foreground font-black rounded-2xl hover:scale-[1.02] transition-all shadow-lg shadow-primary/20">
+             <Link href="/dashboard/game" className="flex items-center justify-center gap-2 w-full p-4 bg-primary text-primary-foreground font-black rounded-2xl hover:bg-primary/90 transition-all shadow-lg shadow-primary/20">
                Start Practice <ChevronRight className="w-5 h-5" />
              </Link>
           </div>

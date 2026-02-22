@@ -18,14 +18,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const pathname = usePathname();
 
   return (
-    <div className="flex min-h-screen bg-[#F8FAFC]">
+    <div className="flex min-h-screen bg-[#FDFCFB]">
       {/* Sidebar Navigation */}
       <aside className="w-80 border-r bg-white hidden lg:flex flex-col p-8 space-y-10 sticky top-0 h-screen overflow-y-auto">
         <Link href="/" className="flex items-center gap-4 px-2">
-          <div className="w-11 h-11 bg-primary rounded-2xl flex items-center justify-center shadow-lg shadow-primary/20 rotate-3">
+          <div className="w-11 h-11 bg-primary rounded-2xl flex items-center justify-center shadow-lg shadow-primary/20">
             <span className="text-white font-black text-2xl">P</span>
           </div>
-          <span className="text-3xl font-black tracking-tight text-foreground">Preposition</span>
+          <span className="text-3xl font-black tracking-tight text-primary">Preposition</span>
         </Link>
 
         <nav className="flex-1 space-y-3">
@@ -37,10 +37,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "flex items-center gap-4 px-6 py-4 rounded-[1.5rem] transition-all font-black text-base",
+                  "flex items-center gap-4 px-6 py-4 rounded-2xl transition-all font-bold text-base",
                   isActive 
-                    ? "bg-primary text-primary-foreground shadow-xl shadow-primary/20 translate-x-2" 
-                    : "text-muted-foreground hover:bg-primary/5 hover:text-primary"
+                    ? "bg-primary text-primary-foreground shadow-xl shadow-primary/10" 
+                    : "text-muted-foreground hover:bg-secondary/10 hover:text-secondary"
                 )}
               >
                 <Icon className="w-6 h-6" />
@@ -50,14 +50,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           })}
         </nav>
 
-        <div className="p-8 rounded-[2.5rem] bg-primary/5 border-2 border-primary/10 flex flex-col items-center gap-5 text-center relative overflow-hidden group">
-          <div className="absolute top-0 right-0 p-2 opacity-10">
-             <Sparkles className="w-12 h-12 text-primary" />
-          </div>
-          <Mascot size={100} className="animate-float" />
-          <div className="space-y-2">
-            <p className="text-[10px] font-black text-primary uppercase tracking-[0.3em]">Quest Buddy</p>
-            <p className="text-sm font-bold leading-relaxed text-muted-foreground">"Focus on the details, Explorer!"</p>
+        <div className="p-8 rounded-[2rem] bg-secondary/5 border-2 border-secondary/10 flex flex-col items-center gap-5 text-center relative overflow-hidden">
+          <Mascot size={90} className="animate-slow-float" />
+          <div className="space-y-1">
+            <p className="text-[10px] font-black text-secondary uppercase tracking-[0.3em]">Quest Buddy</p>
+            <p className="text-sm font-bold text-muted-foreground italic">"Ready for a peaceful study session?"</p>
           </div>
         </div>
       </aside>
@@ -71,13 +68,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <div className="flex items-center gap-8">
             <div className="flex flex-col items-end">
               <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Global XP</span>
-              <div className="flex items-center gap-2 text-lg font-black text-primary">
+              <div className="flex items-center gap-2 text-lg font-black text-secondary">
                 <Sparkles className="w-5 h-5 text-accent" />
                 2,450
               </div>
             </div>
-            <div className="w-12 h-12 rounded-[1.25rem] bg-secondary/10 border-2 border-secondary/20 flex items-center justify-center cursor-pointer hover:bg-secondary/20 transition-colors">
-              <User className="w-6 h-6 text-secondary" />
+            <div className="w-12 h-12 rounded-2xl bg-primary/10 border-2 border-primary/20 flex items-center justify-center cursor-pointer hover:bg-primary/20 transition-colors">
+              <User className="w-6 h-6 text-primary" />
             </div>
           </div>
         </header>

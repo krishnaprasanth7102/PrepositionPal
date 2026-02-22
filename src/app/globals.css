@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
+    --background: 33 43% 98%;
+    --foreground: 24 39% 15%;
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 24 39% 15%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 250 84% 60%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 199 89% 48%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 45 93% 47%;
-    --accent-foreground: 222 47% 11%;
+    --popover-foreground: 24 39% 15%;
+    --primary: 24 39% 36%;
+    --primary-foreground: 33 43% 98%;
+    --secondary: 187 64% 48%;
+    --secondary-foreground: 33 43% 98%;
+    --muted: 33 20% 90%;
+    --muted-foreground: 24 15% 40%;
+    --accent: 45 93% 55%;
+    --accent-foreground: 24 39% 15%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 250 84% 60%;
-    --radius: 1rem;
+    --border: 33 20% 85%;
+    --input: 33 20% 85%;
+    --ring: 24 39% 36%;
+    --radius: 1.5rem;
   }
 }
 
@@ -40,19 +40,19 @@
 }
 
 .game-card {
-  @apply bg-white border-2 border-primary/10 shadow-[0_8px_0_rgb(0,0,0,0.05)] rounded-2xl transition-all hover:translate-y-[-2px] hover:shadow-[0_12px_0_rgb(0,0,0,0.05)];
+  @apply bg-white border-2 border-primary/10 shadow-sm rounded-[2rem] transition-all hover:shadow-md;
 }
 
-.ripple-effect {
-  @apply absolute rounded-full bg-white/30 animate-ping pointer-events-none;
+.wood-card {
+  @apply bg-[#7f5539] text-white border-4 border-[#58311d] shadow-lg rounded-[2rem];
 }
 
-@keyframes float {
+@keyframes slow-float {
   0% { transform: translateY(0px); }
-  50% { transform: translateY(-5px); }
+  50% { transform: translateY(-3px); }
   100% { transform: translateY(0px); }
 }
 
-.animate-float {
-  animation: float 3s ease-in-out infinite;
+.animate-slow-float {
+  animation: slow-float 4s ease-in-out infinite;
 }
