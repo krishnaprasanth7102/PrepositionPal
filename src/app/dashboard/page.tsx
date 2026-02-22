@@ -4,23 +4,23 @@ import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { AchievementBadge } from '@/components/AchievementBadge';
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from '@/components/ui/chart';
-import { Bar, BarChart, XAxis, CartesianGrid } from 'recharts';
-import { Trophy, Star, Target, Zap, ChevronRight } from 'lucide-react';
+import { Bar, BarChart, XAxis, CartesianGrid, ResponsiveContainer } from 'recharts';
+import { Trophy, Star, Target, Zap, ChevronRight, Map as MapIcon } from 'lucide-react';
 import Link from 'next/link';
 
 const progressData = [
-  { day: 'Mon', completed: 2 },
-  { day: 'Tue', completed: 5 },
-  { day: 'Wed', completed: 3 },
-  { day: 'Thu', completed: 7 },
-  { day: 'Fri', completed: 4 },
-  { day: 'Sat', completed: 1 },
-  { day: 'Sun', completed: 2 },
+  { day: 'Mon', xp: 200 },
+  { day: 'Tue', xp: 500 },
+  { day: 'Wed', xp: 300 },
+  { day: 'Thu', xp: 750 },
+  { day: 'Fri', xp: 400 },
+  { day: 'Sat', xp: 150 },
+  { day: 'Sun', xp: 250 },
 ];
 
 const chartConfig: ChartConfig = {
-  completed: {
-    label: "Quizzes",
+  xp: {
+    label: "XP Earned",
     color: "hsl(var(--primary))",
   },
 };
@@ -28,74 +28,84 @@ const chartConfig: ChartConfig = {
 export default function Dashboard() {
   return (
     <div className="space-y-8 max-w-7xl mx-auto animate-in fade-in duration-500">
+      {/* Header Section */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h1 className="text-4xl font-black text-foreground">Welcome Back, Hero!</h1>
-          <p className="text-lg text-muted-foreground">You're on a 4-day learning streak. Keep it up!</p>
+          <h1 className="text-4xl font-black text-foreground tracking-tight">Welcome Back, Explorer!</h1>
+          <p className="text-lg text-muted-foreground font-medium">You have a 4-day learning streak. The journey continues!</p>
         </div>
-        <div className="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border-2 border-primary/10">
-          <div className="w-12 h-12 bg-accent/20 rounded-xl flex items-center justify-center">
+        <div className="flex items-center gap-4 bg-white p-4 rounded-3xl shadow-sm border-2 border-primary/10">
+          <div className="w-12 h-12 bg-accent/20 rounded-2xl flex items-center justify-center">
             <Trophy className="text-accent w-6 h-6" />
           </div>
           <div>
-            <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Rank</p>
-            <p className="text-xl font-black text-primary">Master Explorer</p>
+            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Current Rank</p>
+            <p className="text-xl font-black text-primary">Master Scout</p>
           </div>
         </div>
       </div>
 
+      {/* Stats Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <StatCard icon={<Star className="text-yellow-500" />} label="Stars Earned" value="1,240" color="bg-yellow-50" />
-        <StatCard icon={<Target className="text-red-500" />} label="Accuracy" value="94%" color="bg-red-50" />
+        <StatCard icon={<Star className="text-yellow-500" />} label="Stars Found" value="1,240" color="bg-yellow-50" />
+        <StatCard icon={<Target className="text-red-500" />} label="Quest Accuracy" value="94%" color="bg-red-50" />
         <StatCard icon={<Zap className="text-blue-500" />} label="Energy" value="85/100" color="bg-blue-50" />
-        <StatCard icon={<Trophy className="text-purple-500" />} label="Quests" value="12 Done" color="bg-purple-50" />
+        <StatCard icon={<MapIcon className="text-purple-500" />} label="Zones Cleared" value="12" color="bg-purple-50" />
       </div>
 
+      {/* Main Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <Card className="lg:col-span-2 game-card border-none overflow-hidden">
-          <CardHeader className="bg-primary/5 border-b border-primary/10">
-            <CardTitle className="flex items-center gap-2">
-              <Zap className="w-5 h-5 text-primary" />
-              Activity XP
+        <Card className="lg:col-span-2 game-card border-none overflow-hidden rounded-[2.5rem]">
+          <CardHeader className="bg-primary/5 border-b border-primary/10 p-8">
+            <CardTitle className="flex items-center gap-2 text-2xl font-black">
+              <Zap className="w-6 h-6 text-primary" />
+              Weekly XP Flow
             </CardTitle>
-            <CardDescription>Daily quest completions this week</CardDescription>
+            <CardDescription className="text-base font-medium">Your activity across the Preposition realm</CardDescription>
           </CardHeader>
-          <CardContent className="p-6">
-            <ChartContainer config={chartConfig} className="h-[300px] w-full">
-              <BarChart data={progressData}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} strokeOpacity={0.1} />
-                <XAxis 
-                  dataKey="day" 
-                  axisLine={false} 
-                  tickLine={false} 
-                  tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12, fontWeight: 600 }}
-                />
-                <ChartTooltip content={<ChartTooltipContent hideLabel />} />
-                <Bar 
-                  dataKey="completed" 
-                  fill="hsl(var(--primary))" 
-                  radius={[6, 6, 0, 0]} 
-                  barSize={40}
-                />
-              </BarChart>
-            </ChartContainer>
+          <CardContent className="p-8">
+            <div className="h-[300px] w-full">
+              <ChartContainer config={chartConfig}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={progressData}>
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} strokeOpacity={0.1} />
+                    <XAxis 
+                      dataKey="day" 
+                      axisLine={false} 
+                      tickLine={false} 
+                      tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12, fontWeight: 700 }}
+                    />
+                    <ChartTooltip 
+                      cursor={{ fill: 'hsl(var(--primary) / 0.05)' }}
+                      content={<ChartTooltipContent hideLabel />} 
+                    />
+                    <Bar 
+                      dataKey="xp" 
+                      fill="hsl(var(--primary))" 
+                      radius={[8, 8, 0, 0]} 
+                      barSize={45}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              </ChartContainer>
+            </div>
           </CardContent>
         </Card>
 
-        <Card className="game-card border-none">
-          <CardHeader>
-            <CardTitle>Badges</CardTitle>
-            <CardDescription>Unlock more by completing labs!</CardDescription>
+        <Card className="game-card border-none rounded-[2.5rem] flex flex-col">
+          <CardHeader className="p-8">
+            <CardTitle className="text-2xl font-black">Honor Badges</CardTitle>
+            <CardDescription className="text-base font-medium">Unlock these by completing quests!</CardDescription>
           </CardHeader>
-          <CardContent className="grid grid-cols-2 gap-4">
-            <AchievementBadge type="leaf" label="Starter" unlocked />
-            <AchievementBadge type="water" label="Flow" unlocked />
-            <AchievementBadge type="sun" label="Expert" />
-            <AchievementBadge type="leaf" label="Streak" />
+          <CardContent className="grid grid-cols-2 gap-4 flex-1">
+            <AchievementBadge type="leaf" label="Beginner" unlocked />
+            <AchievementBadge type="water" label="Streamer" unlocked />
+            <AchievementBadge type="sun" label="Zenith" />
+            <AchievementBadge type="leaf" label="Guardian" />
           </CardContent>
-          <div className="p-6 pt-0">
-             <Link href="/dashboard/game" className="flex items-center justify-center gap-2 w-full p-3 bg-secondary/10 text-secondary font-bold rounded-xl hover:bg-secondary/20 transition-colors">
-               Play More <ChevronRight className="w-4 h-4" />
+          <div className="p-8 pt-0">
+             <Link href="/dashboard/game" className="flex items-center justify-center gap-2 w-full p-4 bg-primary text-primary-foreground font-black rounded-2xl hover:scale-[1.02] transition-all shadow-lg shadow-primary/20">
+               Start Practice <ChevronRight className="w-5 h-5" />
              </Link>
           </div>
         </Card>
@@ -106,12 +116,12 @@ export default function Dashboard() {
 
 function StatCard({ icon, label, value, color }: { icon: React.ReactNode; label: string; value: string; color: string }) {
   return (
-    <div className="game-card p-6 flex items-center gap-4 bg-white">
-      <div className={`p-4 rounded-2xl ${color}`}>
+    <div className="game-card p-6 flex items-center gap-5 bg-white rounded-3xl">
+      <div className={`p-4 rounded-2xl ${color} shadow-inner`}>
         {icon}
       </div>
       <div>
-        <p className="text-sm text-muted-foreground font-bold uppercase tracking-wider">{label}</p>
+        <p className="text-[10px] text-muted-foreground font-black uppercase tracking-widest mb-1">{label}</p>
         <p className="text-2xl font-black text-foreground">{value}</p>
       </div>
     </div>
