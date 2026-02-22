@@ -1,4 +1,3 @@
-
 "use client"
 
 import Link from 'next/link';
@@ -9,6 +8,7 @@ import { Mascot } from '@/components/Mascot';
 import { useState } from 'react';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
+import { toast } from '@/hooks/use-toast';
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -18,9 +18,26 @@ const navItems = [
   { href: '/dashboard/help', label: 'Support', icon: HelpCircle },
 ];
 
+const grammarTips = [
+  "Use 'on' for surfaces like tables or walls!",
+  "Use 'in' when something is inside a space or box.",
+  "Use 'under' for things that are directly below!",
+  "Use 'next to' when two things are side by side.",
+  "Use 'behind' for hidden objects in the back!",
+];
+
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+
+  const showRandomTip = () => {
+    const tip = grammarTips[Math.floor(Math.random() * grammarTips.length)];
+    toast({
+      title: "Mascot Tip!",
+      description: tip,
+      className: "bg-primary text-white border-none animate-pop"
+    });
+  };
 
   const NavContent = ({ mobile = false }: { mobile?: boolean }) => (
     <nav className={cn("space-y-2", mobile ? "mt-8" : "flex-1")}>
@@ -60,11 +77,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
         <NavContent />
 
-        <div className="p-8 rounded-[2rem] bg-secondary/5 border-2 border-secondary/10 flex flex-col items-center gap-5 text-center relative overflow-hidden">
-          <Mascot size={90} className="animate-slow-float" />
+        <div 
+          onClick={showRandomTip}
+          className="p-8 rounded-[2rem] bg-secondary/5 border-2 border-secondary/10 flex flex-col items-center gap-5 text-center relative overflow-hidden cursor-pointer hover:bg-secondary/10 transition-colors group"
+        >
+          <Mascot size={90} className="animate-slow-float group-hover:scale-110 transition-transform" />
           <div className="space-y-1">
             <p className="text-[10px] font-black text-secondary uppercase tracking-[0.3em]">Quest Buddy</p>
-            <p className="text-sm font-bold text-muted-foreground italic">"Ready for a peaceful study session?"</p>
+            <p className="text-sm font-bold text-muted-foreground italic">"Click me for a secret tip!"</p>
           </div>
         </div>
       </aside>
@@ -76,7 +96,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             {/* Mobile Menu Trigger */}
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="lg:hidden text-primary">
+                <Button variant="ghost" size="icon" className="lg:hidden text-primary hover:bg-primary/10">
                   <Menu className="w-7 h-7" />
                 </Button>
               </SheetTrigger>
@@ -89,9 +109,12 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                   <span className="text-2xl font-black text-primary">Preposition</span>
                 </Link>
                 <NavContent mobile />
-                <div className="mt-auto p-6 rounded-3xl bg-secondary/5 border-2 border-secondary/10 flex flex-col items-center gap-4 text-center">
+                <div 
+                  onClick={() => { setOpen(false); showRandomTip(); }}
+                  className="mt-auto p-6 rounded-3xl bg-secondary/5 border-2 border-secondary/10 flex flex-col items-center gap-4 text-center cursor-pointer active:bg-secondary/20"
+                >
                   <Mascot size={70} />
-                  <p className="text-xs font-bold text-muted-foreground italic">"You're doing great, Explorer!"</p>
+                  <p className="text-xs font-bold text-muted-foreground italic">"Tap me for help!"</p>
                 </div>
               </SheetContent>
             </Sheet>
@@ -105,12 +128,12 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <div className="flex flex-col items-end">
               <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Global XP</span>
               <div className="flex items-center gap-2 text-base md:text-lg font-black text-secondary">
-                <Sparkles className="w-4 h-4 md:w-5 md:h-5 text-accent" />
+                <Sparkles className="w-4 h-4 md:w-5 md:h-5 text-accent animate-pulse" />
                 2,450
               </div>
             </div>
-            <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-primary/10 border-2 border-primary/20 flex items-center justify-center cursor-pointer hover:bg-primary/20 transition-colors">
-              <User className="w-5 h-5 md:w-6 md:h-6 text-primary" />
+            <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-primary/10 border-2 border-primary/20 flex items-center justify-center cursor-pointer hover:bg-primary/20 transition-colors group">
+              <User className="w-5 h-5 md:w-6 md:h-6 text-primary group-hover:scale-110 transition-transform" />
             </div>
           </div>
         </header>

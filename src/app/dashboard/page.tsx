@@ -1,13 +1,14 @@
-
 "use client"
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { AchievementBadge } from '@/components/AchievementBadge';
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from '@/components/ui/chart';
 import { Bar, BarChart, XAxis, CartesianGrid, ResponsiveContainer } from 'recharts';
-import { Trophy, Star, Target, Zap, ChevronRight, Map as MapIcon } from 'lucide-react';
+import { Trophy, Star, Target, Zap, ChevronRight, Map as MapIcon, Gift } from 'lucide-react';
 import Link from 'next/link';
+import { RippleButton } from '@/components/RippleButton';
+import { toast } from '@/hooks/use-toast';
 
 const progressData = [
   { day: 'Mon', xp: 200 },
@@ -27,6 +28,21 @@ const chartConfig: ChartConfig = {
 };
 
 export default function Dashboard() {
+  const [hasClaimedXp, setHasClaimedXp] = useState(false);
+  const [totalXp, setTotalXp] = useState(2450);
+
+  const handleClaimXp = () => {
+    if (!hasClaimedXp) {
+      setHasClaimedXp(true);
+      setTotalXp(prev => prev + 50);
+      toast({
+        title: "Daily Bonus!",
+        description: "You've earned 50 bonus XP for checking in!",
+        className: "bg-secondary text-white border-none"
+      });
+    }
+  };
+
   return (
     <div className="space-y-6 md:space-y-8 max-w-7xl mx-auto animate-in fade-in duration-500">
       {/* Header Section */}
@@ -40,11 +56,29 @@ export default function Dashboard() {
             <Trophy className="text-accent w-6 h-6" />
           </div>
           <div>
-            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Current Rank</p>
-            <p className="text-xl font-black text-primary">Master Scout</p>
+            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Total XP</p>
+            <p className="text-xl font-black text-primary">{totalXp.toLocaleString()}</p>
           </div>
         </div>
       </div>
+
+      {/* Interactive Quick Action */}
+      {!hasClaimedXp && (
+        <div className="bg-secondary/10 border-2 border-secondary/20 p-6 rounded-[2rem] flex flex-col md:flex-row items-center justify-between gap-4 animate-pop">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 bg-secondary rounded-2xl flex items-center justify-center text-white">
+              <Gift className="w-6 h-6" />
+            </div>
+            <div>
+              <p className="font-bold text-secondary text-lg">Daily Reward Ready!</p>
+              <p className="text-sm text-muted-foreground">Claim your daily visit bonus to level up faster.</p>
+            </div>
+          </div>
+          <RippleButton onClick={handleClaimXp} className="w-full md:w-auto px-8 rounded-xl h-12 text-base font-bold">
+            Claim 50 XP
+          </RippleButton>
+        </div>
+      )}
 
       {/* Stats Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
@@ -117,8 +151,8 @@ export default function Dashboard() {
 
 function StatCard({ icon, label, value, color }: { icon: React.ReactNode; label: string; value: string; color: string }) {
   return (
-    <div className="game-card p-4 md:p-6 flex items-center gap-4 md:gap-5 bg-white rounded-3xl">
-      <div className={`p-3 md:p-4 rounded-2xl ${color} shadow-inner shrink-0`}>
+    <div className="game-card p-4 md:p-6 flex items-center gap-4 md:gap-5 bg-white rounded-3xl group">
+      <div className={`p-3 md:p-4 rounded-2xl ${color} shadow-inner shrink-0 transition-transform group-hover:scale-110 group-hover:rotate-6`}>
         {React.cloneElement(icon as React.ReactElement, { className: "w-5 h-5 md:w-6 md:h-6" })}
       </div>
       <div className="min-w-0">
